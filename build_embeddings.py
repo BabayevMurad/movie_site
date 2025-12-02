@@ -10,14 +10,14 @@ from sentence_transformers import SentenceTransformer
 from movies.models import Movie, MovieEmbedding
 
 def generate_embeddings():
-    print("Loading AI model...")
+    print("Loading AI model ...")
     model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
     movies = Movie.objects.all()
 
     for movie in movies:
         text = movie.title + " " + movie.description
-        vector = model.encode([text])[0]   # 384-dim vector
+        vector = model.encode([text])[0]
 
         vector_json = json.dumps(vector.tolist())
 
@@ -27,5 +27,5 @@ def generate_embeddings():
 
         print(f"Embedding saved → {movie.title}")
 
-    print("✔ Embedding generation complete!")
+    print("✔ Embedding generation completed!")
 

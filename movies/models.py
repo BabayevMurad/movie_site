@@ -13,7 +13,7 @@ class Movie(models.Model):
 
 class MovieEmbedding(models.Model):
     movie = models.OneToOneField(Movie, on_delete=models.CASCADE, related_name="embedding")
-    vector_json = models.TextField()  # Embedding JSON formatda saxlanır
+    vector_json = models.TextField()
 
     def get_vector(self):
         return np.array(json.loads(self.vector_json))

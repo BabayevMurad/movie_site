@@ -36,7 +36,6 @@ def recommend_movies_ml(liked_ids, top_n=20):
 
         scored.append((sim, movie))
 
-    # Sort by ML similarity score
     scored.sort(key=lambda x: x[0], reverse=True)
 
     recommended = [movie for _, movie in scored[:top_n]]
