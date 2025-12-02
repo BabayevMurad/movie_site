@@ -37,8 +37,8 @@
         <a href="{% url 'movie_list' %}">Bütün filmlərə qayıt</a>
     </p>
 
-    {% if message %}
-        <p>{{ message }}</p>
+    {% if recommended_movies|length == 0 %}
+        <p>Hələ Like etdiyin film yoxdur. Əvvəl filmləri Like et.</p>
     {% endif %}
 
     <div class="movie-grid">
@@ -57,8 +57,6 @@
                     {% endif %}
                 </form>
             </div>
-        {% empty %}
-            <p>Təklif ediləcək film tapılmadı.</p>
         {% endfor %}
     </div>
 </div>
